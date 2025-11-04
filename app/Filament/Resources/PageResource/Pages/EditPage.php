@@ -2,6 +2,9 @@
 
 namespace App\Filament\Resources\PageResource\Pages;
 
+use LaraZeus\SpatieTranslatable\Resources\Pages\EditRecord\Concerns\Translatable;
+use LaraZeus\SpatieTranslatable\Actions\LocaleSwitcher;
+use Filament\Actions\DeleteAction;
 use App\Filament\Resources\PageResource;
 use App\Filament\Resources\Traits\Copyable;
 use Filament\Actions;
@@ -9,7 +12,7 @@ use Filament\Resources\Pages\EditRecord;
 
 class EditPage extends EditRecord
 {
-    use EditRecord\Concerns\Translatable;
+    use Translatable;
     use Copyable;
 
     protected static string $resource = PageResource::class;
@@ -18,8 +21,8 @@ class EditPage extends EditRecord
     {
         return [
             $this->getCopyAction(['title', 'slug', 'content', 'seo']),
-            Actions\LocaleSwitcher::make(),
-            Actions\DeleteAction::make(),
+            LocaleSwitcher::make(),
+            DeleteAction::make(),
         ];
     }
 

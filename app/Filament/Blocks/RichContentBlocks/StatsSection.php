@@ -1,20 +1,23 @@
 <?php
 
 namespace App\Filament\Blocks\RichContentBlocks;
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Repeater;
 use App\Filament\Blocks\BaseBlock;
 use Filament\Forms;
-use Filament\Forms\Form;
 
 class StatsSection extends BaseBlock
 {
-    static function schema(Form $form)
+    static function schema(Schema $schema)
     {
         return [
-            Forms\Components\TextInput::make('title'),
-            Forms\Components\RichEditor::make('subtitle'),
-            Forms\Components\Repeater::make('statistics')->schema([
-                Forms\Components\TextInput::make('label'),
-                Forms\Components\TextInput::make('quantity'),
+            TextInput::make('title'),
+            RichEditor::make('subtitle'),
+            Repeater::make('statistics')->schema([
+                TextInput::make('label'),
+                TextInput::make('quantity'),
             ])->cloneable(),
         ];
     }

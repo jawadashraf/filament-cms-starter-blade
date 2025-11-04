@@ -1,13 +1,13 @@
 <?php
 
 namespace App\Filament\Blocks\RichContentBlocks;
+use Filament\Schemas\Schema;
 use App\Filament\Blocks\BaseBlock;
 use Filament\Forms;
-use Filament\Forms\Form;
 
 class RichEditor extends BaseBlock
 {
-    static function schema(Form $form)
+    static function schema(Schema $schema)
     {
         return [
             Forms\Components\RichEditor::make('content')->toolbarButtons([

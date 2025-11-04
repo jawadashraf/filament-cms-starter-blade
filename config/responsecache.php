@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\CacheProfiles\InertiaAwareCacheProfile;
+use Spatie\ResponseCache\CacheProfiles\CacheAllSuccessfulGetRequests;
 
 return [
     /*
@@ -15,7 +15,7 @@ return [
      *  You can provide your own class given that it implements the
      *  CacheProfile interface.
      */
-    'cache_profile' => InertiaAwareCacheProfile::class,
+    'cache_profile' => CacheAllSuccessfulGetRequests::class,
 
     /*
      *  Optionally, you can specify a header that will force a cache bypass.

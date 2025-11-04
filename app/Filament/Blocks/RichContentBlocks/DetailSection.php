@@ -1,35 +1,40 @@
 <?php
 
 namespace App\Filament\Blocks\RichContentBlocks;
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Textarea;
 use App\Filament\Blocks\BaseBlock;
 use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Form;
 
 class DetailSection extends BaseBlock
 {
-    static function schema(Form $form)
+    static function schema(Schema $schema)
     {
         return [
-            Forms\Components\TextInput::make('title'),
-            Forms\Components\TextInput::make('supertitle'),
+            TextInput::make('title'),
+            TextInput::make('supertitle'),
             FileUpload::make('image')->image(),
-            Forms\Components\Select::make('image_position')->options([
+            Select::make('image_position')->options([
                 'left' => 'Left',
                 'right' => 'Right',
             ]),
-            Forms\Components\RichEditor::make('description'),
-            Forms\Components\Repeater::make('features')->schema([
-                Forms\Components\TextInput::make('title'),
-                Forms\Components\Textarea::make('description'),
-                Forms\Components\TextInput::make('button_text'),
-                Forms\Components\TextInput::make('button_link'),
+            RichEditor::make('description'),
+            Repeater::make('features')->schema([
+                TextInput::make('title'),
+                Textarea::make('description'),
+                TextInput::make('button_text'),
+                TextInput::make('button_link'),
             ])
                 ->collapsed()
                 ->collapsible()
                 ->cloneable(),
-            Forms\Components\TextInput::make('cta_button_text'),
-            Forms\Components\TextInput::make('cta_link'),
+            TextInput::make('cta_button_text'),
+            TextInput::make('cta_link'),
         ];
     }
 }

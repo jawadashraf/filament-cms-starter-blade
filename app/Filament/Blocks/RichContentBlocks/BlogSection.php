@@ -1,16 +1,17 @@
 <?php
 
 namespace App\Filament\Blocks\RichContentBlocks;
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\TextInput;
 use App\Filament\Blocks\BaseBlock;
 use Filament\Forms;
-use Filament\Forms\Form;
 
 class BlogSection extends BaseBlock
 {
-    static function schema(Form $form)
+    static function schema(Schema $schema)
     {
         return [
-            Forms\Components\TextInput::make('per_page')->numeric()->default(9),
+            TextInput::make('per_page')->numeric()->default(9),
         ];
     }
 }

@@ -1,26 +1,30 @@
 <?php
 
 namespace App\Filament\Blocks\RichContentBlocks;
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Repeater;
 use App\Filament\Blocks\BaseBlock;
 use Filament\Forms;
-use Filament\Forms\Form;
 
 class TitleSection extends BaseBlock
 {
-    static function schema(Form $form)
+    static function schema(Schema $schema)
     {
         return [
-            Forms\Components\TextInput::make('title'),
-            Forms\Components\TextInput::make('subtitle'),
-            Forms\Components\Select::make('variant')->options([
+            TextInput::make('title'),
+            TextInput::make('subtitle'),
+            Select::make('variant')->options([
                 'default' => 'Default',
                 'plain' => 'Plain',
             ])->default('default'),
-            Forms\Components\RichEditor::make('description'),
-            Forms\Components\Repeater::make('buttons')->schema([
-                Forms\Components\TextInput::make('label'),
-                Forms\Components\TextInput::make('url'),
-                Forms\Components\Select::make('variant')->options([
+            RichEditor::make('description'),
+            Repeater::make('buttons')->schema([
+                TextInput::make('label'),
+                TextInput::make('url'),
+                Select::make('variant')->options([
                     'red' => 'Red',
                     'transparent' => 'Transparent',
                 ]),

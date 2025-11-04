@@ -4,18 +4,16 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ c('seo.title') }}</title>
+        <title>{{ config('app.name', 'Laravel') }}</title>
 
-        <link data-n-head="ssr" rel="icon" type="image/x-icon" href="/favicon.ico">
+        <link rel="icon" type="image/x-icon" href="/favicon.ico">
 
-        <!-- Scripts -->
-        @routes
-        @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.vue"])
-        @inertiaHead
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles
     </head>
     <body class="antialiased">
-        @inertia
+        {{ $slot ?? '' }}
+
         @livewireScripts
     </body>
 </html>

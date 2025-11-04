@@ -93,3 +93,103 @@ pre {
     border-radius: 5px;
     @apply bg-muted text-muted-foreground;
 }
+
+.wrap {
+    border-left: 1px solid rgba(0, 0, 0, .15);
+    border-right: 1px solid rgba(0, 0, 0, .15);
+    margin: 0 auto;
+    max-width: 1500px;
+}
+
+.nav {
+    left: 0;
+    position: sticky;
+    right: 0;
+    top: 0;
+    z-index: 999;
+}
+
+.nav .line {
+    background-color: hsla(0, 0%, 100%, .1);
+    height: 1px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.title-with-subtitle {
+    position: relative;
+    padding: 75px 0 50px 0;
+    color: #fff;
+}
+
+.title-with-subtitle .bg-part {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    bottom: -50px;
+    background-size: cover;
+    z-index: -1;
+}
+
+.wysiwyg-wrap figcaption {
+    display: none;
+}
+
+.wysiwyg-wrap ul {
+    margin-bottom: 25px;
+}
+
+.wysiwyg-wrap ul li p {
+    margin: 0;
+}
+
+.wysiwyg-wrap ul li {
+    list-style: disc;
+    margin-left: 20px;
+}
+
+.wysiwyg-wrap h1,
+.wysiwyg-wrap h2,
+.wysiwyg-wrap h3,
+.wysiwyg-wrap h4,
+.wysiwyg-wrap h5,
+.wysiwyg-wrap h6 {
+    line-height: 1.5;
+}
+
+.wysiwyg-wrap h1 {
+    font-size: 36px;
+    margin: 30px 0 15px 0;
+    font-weight: bold;
+}
+
+.wysiwyg-wrap h2 {
+    font-size: 36px;
+    margin: 30px 0 15px 0;
+    font-weight: bold;
+}
+
+.wysiwyg-wrap h3 {
+    font-size: 28px;
+    margin: 30px 0 15px 0;
+    font-weight: bold;
+}
+
+.wysiwyg-wrap p {
+    margin-bottom: 8px;
+}
+
+.wysiwyg-wrap a {
+    text-decoration: underline;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.logo-section--dark img {
+    filter: brightness(0) invert(1);
+}

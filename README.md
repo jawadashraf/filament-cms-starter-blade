@@ -141,19 +141,15 @@ VITE_CDN_URL=... # The URL of the CloudFront distribution that serves the images
 ```
 
 And that's it, images uploaded to S3 will now be served through your serverless image handler.
-`resources/js/Helpers/Asset.js` is responsible for generating the URLs for the images, as the URL needs to be base64 encoded.
+The `frontend_asset()` helper in `app/functions.php` is responsible for generating the CDN URLs for the images, as the URL needs to be base64 encoded.
 
 # SSR
 
-This starter kit is set up to use SSR with Laravel's Inertia.js.
-
-Simply run:
+This starter kit now renders marketing pages with Livewire and Blade, so responses are server-rendered by default.
+For production builds just compile your assets with:
 ```
 yarn build
-php artisan inertia:ssr
 ```
-
-And you should be good to go.
 
 # Generating sitemaps
 
@@ -162,11 +158,9 @@ This template uses https://github.com/spatie/laravel-sitemap to generate sitemap
 # Responsecache
 
 This template uses https://github.com/spatie/laravel-responsecache to cache the entire response coming from a controller.
-By default, it is incompatible with Inertia, hence we created an [InertiaAwareCacheProfile](https://github.com/SabatinoMasala/filament-marketing-starter/blob/main/app/Http/CacheProfiles/InertiaAwareCacheProfile.php). Using this profile, the library is able to create 2 cached versions per page:
-- An HTML representation (first visit)
-- A JSON representation (subsequent visit using Inertia)
+We rely on the default cache profile which stores the fully rendered HTML so returning visitors get a cached response immediately.
 
-When pages/posts/settings are updated, we need to clear the cache 2 times (JSON + HTML) as seen here: https://github.com/SabatinoMasala/filament-marketing-starter/blob/0fb1b3bdbb4d6d325e31d23ab88ec413e5cb9888/app/Models/Page.php#L23-L24
+When pages/posts/settings are updated, we still clear the cache as seen here: https://github.com/SabatinoMasala/filament-marketing-starter/blob/0fb1b3bdbb4d6d325e31d23ab88ec413e5cb9888/app/Models/Page.php#L23-L24
 
 Other than that, it's best practice to clear the entire cache when doing a deploy, so the new assets (js, css, images) are correctly loaded.
 

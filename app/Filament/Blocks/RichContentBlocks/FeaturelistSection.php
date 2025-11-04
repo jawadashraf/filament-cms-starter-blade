@@ -1,21 +1,24 @@
 <?php
 
 namespace App\Filament\Blocks\RichContentBlocks;
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Repeater;
 use App\Filament\Blocks\BaseBlock;
 use Filament\Forms;
-use Filament\Forms\Form;
 
 class FeaturelistSection extends BaseBlock
 {
-    static function schema(Form $form)
+    static function schema(Schema $schema)
     {
         return [
-            Forms\Components\TextInput::make('title'),
-            Forms\Components\TextInput::make('subtitle'),
-            Forms\Components\RichEditor::make('content'),
-            Forms\Components\Repeater::make('features')->schema([
-                Forms\Components\TextInput::make('title'),
-                Forms\Components\RichEditor::make('description'),
+            TextInput::make('title'),
+            TextInput::make('subtitle'),
+            RichEditor::make('content'),
+            Repeater::make('features')->schema([
+                TextInput::make('title'),
+                RichEditor::make('description'),
             ])
                 ->collapsed()
                 ->collapsible()

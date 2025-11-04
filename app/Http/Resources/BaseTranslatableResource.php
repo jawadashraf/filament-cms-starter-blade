@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -20,7 +21,7 @@ class BaseTranslatableResource extends JsonResource
             return array_key_exists($key, $attributes);
         });
         foreach ($translatables as $field) {
-            $attributes[$field] = $this->getTranslation($field, \App::getLocale());
+            $attributes[$field] = $this->getTranslation($field, App::getLocale());
         }
         return array_merge($attributes, $this->relationsToArray());
     }

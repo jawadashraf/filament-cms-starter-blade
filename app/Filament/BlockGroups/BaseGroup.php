@@ -2,19 +2,20 @@
 
 namespace App\Filament\BlockGroups;
 
+use Filament\Schemas\Schema;
+use Exception;
 use Filament\Forms\Components\Builder;
-use Filament\Forms\Form;
 
 class BaseGroup
 {
-    public static function builder(Form $form, $name = 'content'): Builder
+    public static function builder(Schema $schema, $name = 'content'): Builder
     {
-        return static::loadFromDirectory(static::getLoaderConfiguration(), $form, $name);
+        return static::loadFromDirectory(static::getLoaderConfiguration(), $schema, $name);
     }
 
     public static function getLoaderConfiguration()
     {
-        throw new \Exception('You must implement getLoaderConfiguration() method in your class: ' . static::class);
+        throw new Exception('You must implement getLoaderConfiguration() method in your class: ' . static::class);
     }
 
     public static function loadFromDirectory($loaderConfig, $form, $name)

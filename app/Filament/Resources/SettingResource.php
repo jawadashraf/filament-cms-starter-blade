@@ -2,6 +2,15 @@
 
 namespace App\Filament\Resources;
 
+use LaraZeus\SpatieTranslatable\Resources\Concerns\Translatable;
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\Builder\Block;
+use Filament\Actions\EditAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use App\Filament\Resources\SettingResource\Pages\ListSettings;
+use App\Filament\Resources\SettingResource\Pages\CreateSetting;
+use App\Filament\Resources\SettingResource\Pages\EditSetting;
 use App\Filament\Resources\SettingResource\Pages;
 use App\Filament\Resources\SettingResource\RelationManagers;
 use App\Models\Setting;
@@ -10,8 +19,6 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
-use Filament\Resources\Concerns\Translatable;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
@@ -23,25 +30,25 @@ class SettingResource extends Resource
     protected static ?string $model = Setting::class;
     protected static ?string $recordTitleAttribute = 'key';
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 TextInput::make('key')->required(),
                 TextInput::make('group')->required(),
                 Builder::make('value')
                     ->blocks([
-                        Builder\Block::make('string')
+                        Block::make('string')
                             ->schema([
                                 TextInput::make('value'),
                             ]),
-                        Builder\Block::make('rich_editor')
+                        Block::make('rich_editor')
                             ->schema([
                                 RichEditor::make('value'),
                             ]),
-                        Builder\Block::make('navlink')
+                        Block::make('navlink')
                             ->schema([
                                 Repeater::make('value')->schema([
                                     TextInput::make('name'),
@@ -51,7 +58,7 @@ class SettingResource extends Resource
                                     ->collapsible()
                                     ->cloneable(),
                             ]),
-                        Builder\Block::make('footer')
+                        Block::make('footer')
                             ->schema([
                                 Repeater::make('value')->schema([
                                     TextInput::make('title'),
@@ -87,12 +94,12 @@ class SettingResource extends Resource
             ->filters([
                 //
             ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
+            ->recordActions([
+                EditAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -107,9 +114,9 @@ class SettingResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListSettings::route('/'),
-            'create' => Pages\CreateSetting::route('/create'),
-            'edit' => Pages\EditSetting::route('/{record}/edit'),
+            'index' => ListSettings::route('/'),
+            'create' => CreateSetting::route('/create'),
+            'edit' => EditSetting::route('/{record}/edit'),
         ];
     }
 }

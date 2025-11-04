@@ -10,7 +10,6 @@ use App\Models\Module;
 use App\Models\Page;
 use App\Models\Post;
 use Illuminate\Support\Facades\Storage;
-use Inertia\Inertia;
 
 class PageController extends Controller
 {
@@ -19,13 +18,15 @@ class PageController extends Controller
         $slug = str_replace(app()->currentLocale().'/', '', $slug);
 
         $page = Page::where('slug->' . app()->currentLocale(), $slug)->firstOrFail();
-        $res = $this->render($page);
-        return $res;
+        $pageData = $this->preparePageData($page);
+
+        return view('frontend.page', array_merge($this->sharedViewData(), [
+            'page' => $pageData,
+        ]));
     }
 
-    protected function render($page)
+    protected function preparePageData($page): array
     {
-        ds($page);
         $pageData = PageResource::make($page)->toArray(request());
         $pageData['content'] = collect($page['content'])->map(function($content) {
             if ($content['type'] === 'blog_section') {
@@ -48,7 +49,11 @@ class PageController extends Controller
                         'total' => $posts->total(),
                     ]
                 ];
-            } else if ($content['type'] === 'modules_section') {
+            } else if (
+                $content['type'] === 'modules_section'
+                && class_exists(Module::class)
+                && class_exists(ModuleResource::class)
+            ) {
                 $modules = Module::orderBy('sort_order', 'desc')->get();
                 $content['data'] = [
                     'items' => ModuleResource::collection($modules)->toArray(request()),
@@ -59,8 +64,8 @@ class PageController extends Controller
             }
             return $content;
         })->toArray();
-        return Inertia::render('Page', [
-            'page' => $pageData,
-        ]);
+
+        return $pageData;
     }
+
 }

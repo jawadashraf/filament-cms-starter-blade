@@ -2,23 +2,26 @@
 
 namespace App\Filament\Blocks;
 
+use Str;
+use ReflectionClass;
+use Filament\Schemas\Schema;
+use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\Builder;
-use Filament\Forms\Form;
 
 class BaseBlock
 {
     static function getName()
     {
-        return \Str::snake((new \ReflectionClass(static::class))->getShortName());
+        return Str::snake((new ReflectionClass(static::class))->getShortName());
     }
 
-    static function make(Form $form)
+    static function make(Schema $schema)
     {
-        return Builder\Block::make(static::getName())
-            ->schema(static::schema($form));
+        return Block::make(static::getName())
+            ->schema(static::schema($schema));
     }
 
-    static function schema(Form $form)
+    static function schema(Schema $schema)
     {
         return [];
     }

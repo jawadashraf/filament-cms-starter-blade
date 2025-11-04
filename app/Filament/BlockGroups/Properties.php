@@ -2,19 +2,19 @@
 
 namespace App\Filament\BlockGroups;
 
+use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Section;
 use Filament\Forms;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
 use Illuminate\Support\Str;
 
 class Properties
 {
-    public static function make(Form $form, $fields = ['title', 'slug', 'seo'])
+    public static function make(Schema $form, $fields = ['title', 'slug', 'seo'])
     {
         $schema = [
             TextInput::make('title')
@@ -50,12 +50,12 @@ class Properties
         if (in_array('seo', $fields)) {
             $schema[] = Section::make('SEO')
                 ->schema([
-                    Forms\Components\TextInput::make('seo.title')
+                    TextInput::make('seo.title')
                         ->afterStateUpdated(function ($set) {
                             $set('meta.is_seo_title_changed_manually', true);
                         })
                         ->reactive(),
-                    Forms\Components\Textarea::make('seo.description'),
+                    Textarea::make('seo.description'),
                     FileUpload::make('seo.image')->image(),
                 ])
                 ->collapsed();

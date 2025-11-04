@@ -2,14 +2,15 @@
 
 namespace App\Filament\Resources\Traits;
 
+use Filament\Actions\Action;
 use Filament\Actions;
 use Filament\Forms\Components\Select;
 
 trait Copyable {
     protected function getCopyAction($fieldsToCopy = [])
     {
-        return Actions\Action::make('copyFromLocale')
-            ->form([
+        return Action::make('copyFromLocale')
+            ->schema([
                 Select::make('locale')->options([
                     'nl' => 'Dutch',
                     'en' => 'English',

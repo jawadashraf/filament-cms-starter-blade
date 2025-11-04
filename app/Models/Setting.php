@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Exception;
+use Log;
 use Spatie\Translatable\HasTranslations;
 
 class Setting extends BaseModel
@@ -14,7 +16,7 @@ class Setting extends BaseModel
         // Because this gets invoked in the web.php file, the very first time we run the application this will crash
         try {
             $settings = Setting::all();
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return [];
         }
         $retval = [];
@@ -90,8 +92,8 @@ class Setting extends BaseModel
         if (!empty($this->value)) {
             try {
                 return array_values($this->value)[0]['data']['value'];
-            } catch (\Exception $e) {
-                \Log::error('Could not parse setting ' . $this->key);
+            } catch (Exception $e) {
+                Log::error('Could not parse setting ' . $this->key);
             }
         }
         return null;
